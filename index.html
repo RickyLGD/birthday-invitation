@@ -63,32 +63,20 @@ button{font:inherit;cursor:pointer}
 .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .35s ease-in-out infinite alternate}
 @keyframes flick{to{transform:scale(.85,1.12) skewX(4deg)}}
 
-/* 3 map */
-.mapstage{grid-template-rows:auto minmax(0,1fr) auto;place-items:stretch;gap:12px;padding-top:max(56px,env(safe-area-inset-top,0px))}
-.mhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:4px 16px;color:#fff}
-.turn{display:none}
-@media(max-width:640px) and (orientation:portrait){.turn{display:block;color:var(--y)!important}}
-.mhead h2{margin:0;font-size:clamp(30px,5vw,46px);line-height:1;color:var(--y)}
-.mhead p{margin:0;color:#bbb;font-size:14px}
-.mapbox{display:grid;place-items:center;min-height:0}
-.map{width:100%;max-height:100%;aspect-ratio:16/7;border:4px solid #000;box-shadow:8px 8px 0 var(--red);background:var(--y);overflow:hidden}
-.map svg{display:block;width:100%;height:100%}
+/* 3 map (portrait) */
+.mapstage{grid-template-rows:minmax(0,1fr) auto;gap:10px;padding-top:max(56px,env(safe-area-inset-top,0px))}
+.mapbox{min-height:0;height:100%;width:100%;display:grid;place-items:center}
+.mapbox svg{height:100%;width:auto;max-width:100%;display:block;border:4px solid #000;box-shadow:8px 8px 0 var(--red);background:var(--y)}
 .stopbtn{cursor:pointer}
 .stopbtn:focus{outline:none}
-.stopbtn:focus-visible circle{stroke:#fff}
-.panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;align-items:center;background:#fff;border:4px solid #000;box-shadow:6px 6px 0 #000;padding:12px 16px}
-.panel .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.panel .time{color:#fff;border:3px solid #000;padding:0 10px;font-size:24px;white-space:nowrap}
-.panel h3{margin:0;font-size:clamp(19px,3vw,26px);line-height:1.15}
-.panel .what{margin:4px 0 0;color:#444;font-size:15px}
-.nav{display:flex;gap:8px}
-.nav button{background:var(--y);border:3px solid #000;box-shadow:3px 3px 0 #000;font-size:22px;padding:4px 14px;min-height:46px;white-space:nowrap}
+.pnl .card{transition:fill .3s}
+.pnl.on .card{fill:#fff3a0}
+.pnl.on{filter:drop-shadow(0 0 0 #000)}
+.nav{display:flex;gap:8px;justify-content:center;width:min(100%,520px);justify-self:center}
+.nav button{flex:1;background:var(--y);border:3px solid #000;box-shadow:3px 3px 0 #000;font-size:22px;padding:4px 14px;min-height:46px;white-space:nowrap}
 .nav button:active{transform:translate(3px,3px);box-shadow:none}
 .nav button:disabled{opacity:.35;cursor:default}
 .nav .cakebtn{background:var(--red);color:#fff}
-.mapstage>*{max-width:1300px;width:100%;justify-self:center}
-@media(max-width:640px){.panel{grid-template-columns:minmax(0,1fr)}.nav button{flex:1}.panel .what{font-size:14px}}
-
 /* 4 cake */
 .cakestage{grid-template-rows:auto minmax(0,1fr) auto;text-align:center;gap:8px;padding-top:max(56px,env(safe-area-inset-top,0px))}
 .cakestage h2{margin:0;color:var(--y);font-size:clamp(34px,7vw,60px);line-height:1}
@@ -145,52 +133,98 @@ button{font:inherit;cursor:pointer}
 </section>
 
 <section class="stage mapstage" id="s3" hidden>
-  <div class="mhead"><h2 class="bang">THE GAME PLAN</h2><p>Tap a number or hit Next</p><p class="turn">Turn your phone sideways for a bigger map</p></div>
-  <div class="mapbox"><div class="map">
-<svg viewBox="0 0 1600 700" role="img" aria-label="Route map: Bryant Park, walk down 6th Ave past Macy's, ANTO Korean BBQ">
+  <div class="mapbox">
+<svg viewBox="0 0 600 1000" role="img" aria-label="Route map down 6th Ave: 4:30 Bryant Park, 5:15 walk past Macy's, 5:30 ANTO Korean BBQ">
 <defs>
-  <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx="9" cy="9" r="3.2" fill="#f2a900"/></pattern>
-  <pattern id="dd" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.6" fill="#000" opacity=".22"/></pattern>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx="8" cy="8" r="2.8" fill="#f2a900"/></pattern>
+  <pattern id="dd" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.4" fill="#000" opacity=".2"/></pattern>
   <g id="ball"><circle r="40" fill="#f47a20" stroke="#000" stroke-width="5"/><path d="M-40 0H40M0 -40V40M-28 -28Q-8 0 -28 28M28 -28Q8 0 28 28" stroke="#000" stroke-width="4" fill="none"/></g>
 </defs>
-<rect width="1600" height="700" fill="#ffd400"/><rect width="1600" height="700" fill="url(#dots)" opacity=".55"/>
-<g stroke="#fff" stroke-width="10" opacity=".5"><path d="M0 30 L520 220"/><path d="M60 0 L560 190"/></g>
-<path id="sky" d="M0 560 V430 h70 v-60 h60 v90 h50 v-140 h30 l15 -40 l15 40 h30 v150 h80 v-90 h60 v120 h70 v-200 h20 v-60 h10 v-40 h10 v40 h10 v60 h20 v200 h60 v-110 h90 v80 h70 v-160 h60 v-50 h40 v50 h20 v190 h80 v-120 h70 v90 h60 v-170 l30 -30 l30 30 v170 h70 v-80 h80 v110 h60 v-140 h70 v160 h80 V560 Z" fill="#1f5ad6"/>
-<use href="#sky" fill="url(#dd)"/>
-<rect y="556" width="1600" height="144" fill="#111"/><rect y="556" width="1600" height="10" fill="#000"/>
-<g stroke="#ffd400" stroke-width="6" stroke-dasharray="40 30" opacity=".8"><path d="M0 640 H1600"/></g>
-<path d="M230 600 H1200" stroke="#fff" stroke-width="7" stroke-dasharray="4 18" stroke-linecap="round"/>
-<g font-family="Bangers,Impact,sans-serif" font-size="28" fill="#fff"><text x="40" y="682">6TH AVE ↓ SOUTH</text><text x="515" y="682" text-anchor="middle">~10 MIN WALK</text></g>
+<rect width="600" height="1000" fill="#ffd400"/><rect width="600" height="1000" fill="url(#dots)" opacity=".5"/>
 
-<g transform="translate(1460 110) scale(.7)">
-  <polygon points="0,-130 30,-78 92,-104 78,-42 136,-24 88,16 122,72 58,70 46,132 0,92 -46,132 -58,70 -122,72 -88,16 -136,-24 -78,-42 -92,-104 -30,-78" fill="#e8282b" stroke="#000" stroke-width="6"/>
-  <text x="0" y="-18" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="46" fill="#fff">SUNDAY</text>
-  <text x="0" y="40" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="70" fill="#ffd400" stroke="#000" stroke-width="3" paint-order="stroke">DEC 6</text>
+<!-- header -->
+<text x="24" y="62" font-family="Bangers,Impact,sans-serif" font-size="54" fill="#e8282b" stroke="#000" stroke-width="5" paint-order="stroke">THE GAME PLAN</text>
+<g transform="translate(26 78)"><rect width="300" height="34" fill="#000"/><text x="12" y="25" font-family="Archivo,sans-serif" font-weight="800" font-size="18" fill="#fff">SUN DEC 6 · TIMES TBC</text></g>
+<g transform="translate(520 64) rotate(8)"><polygon points="0,-46 11,-26 34,-34 28,-12 48,-6 30,8 40,28 18,26 14,48 0,34 -14,48 -18,26 -40,28 -30,8 -48,-6 -28,-12 -34,-34 -11,-26" fill="#fff" stroke="#000" stroke-width="4"/><text y="2" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="22">TAP</text><text y="22" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="16">1·2·3</text></g>
+
+<!-- city blocks -->
+<g fill="#1f5ad6" stroke="#000" stroke-width="4">
+  <rect x="14" y="134" width="226" height="116" rx="6"/><rect x="360" y="134" width="226" height="116" rx="6"/>
+  <rect x="14" y="296" width="226" height="276" rx="6"/><rect x="360" y="296" width="226" height="276" rx="6"/>
+  <rect x="14" y="618" width="226" height="196" rx="6"/><rect x="360" y="618" width="226" height="196" rx="6"/>
+  <rect x="14" y="860" width="226" height="126" rx="6"/><rect x="360" y="860" width="226" height="126" rx="6"/>
+</g>
+<g fill="url(#dd)"><rect x="14" y="134" width="226" height="116"/><rect x="360" y="134" width="226" height="116"/><rect x="14" y="296" width="226" height="276"/><rect x="360" y="296" width="226" height="276"/><rect x="14" y="618" width="226" height="196"/><rect x="360" y="618" width="226" height="196"/><rect x="14" y="860" width="226" height="126"/><rect x="360" y="860" width="226" height="126"/></g>
+
+<!-- avenue + cross streets -->
+<rect x="246" y="124" width="108" height="876" fill="#111"/>
+<path d="M300 130 V1000" stroke="#ffd400" stroke-width="5" stroke-dasharray="26 20"/>
+<g fill="#111"><rect x="0" y="254" width="600" height="38"/><rect x="0" y="576" width="600" height="38"/><rect x="0" y="818" width="600" height="38"/></g>
+<g font-family="Bangers,Impact,sans-serif" font-size="22" fill="#fff"><text x="20" y="281">W 42 ST</text><text x="20" y="603">W 34 ST</text><text x="20" y="845">W 32 ST</text><text x="516" y="281">42 ST</text></g>
+<text transform="translate(338 470) rotate(90)" font-family="Bangers,Impact,sans-serif" font-size="24" fill="#fff" opacity=".85">6TH AVE ↓ SOUTH · ~10 MIN WALK</text>
+
+<!-- Bryant Park art: tree + rink on left block -->
+<g transform="translate(70 200)">
+  <ellipse cx="80" cy="30" rx="70" ry="18" fill="#cfe7f5" stroke="#000" stroke-width="3"/>
+  <path d="M40 30 q20 -8 40 0 M70 34 q18 -6 34 2" stroke="#1f5ad6" stroke-width="3" fill="none"/>
+  <polygon points="0,-50 -20,-14 20,-14" fill="#0f7a5a" stroke="#000" stroke-width="3"/><polygon points="0,-34 -24,8 24,8" fill="#0f7a5a" stroke="#000" stroke-width="3"/><rect x="-4" y="8" width="8" height="12" fill="#5b3a29"/>
+  <polygon points="0,-60 4,-50 -4,-50" fill="#ffd400"/><circle cx="-8" cy="-6" r="3" fill="#e8282b"/><circle cx="9" cy="-20" r="3" fill="#fff"/>
+</g>
+<!-- Macy's windows art on right block -->
+<g transform="translate(380 470)">
+  <rect width="186" height="88" fill="#e8282b" stroke="#000" stroke-width="4"/>
+  <rect x="10" y="22" width="76" height="56" fill="#ffe9b0" stroke="#000" stroke-width="3"/><rect x="100" y="22" width="76" height="56" fill="#ffe9b0" stroke="#000" stroke-width="3"/>
+  <polygon points="93,2 97,12 108,12 99,18 103,28 93,22 83,28 87,18 78,12 89,12" fill="#fff" stroke="#000" stroke-width="2"/>
+  <circle cx="34" cy="56" r="10" fill="#e8282b" stroke="#000" stroke-width="2"/><rect x="120" y="40" width="16" height="30" fill="#0f7a5a" stroke="#000" stroke-width="2"/><polygon points="128,30 118,42 138,42" fill="#0f7a5a" stroke="#000" stroke-width="2"/>
 </g>
 
-<g transform="translate(1330 330)"><g id="burst" opacity="0">
-  <polygon points="0,-120 22,-40 100,-70 48,-6 110,40 34,34 30,110 -6,44 -70,96 -42,20 -116,4 -44,-24 -84,-90 -14,-46" fill="#fff" stroke="#000" stroke-width="5"/>
-  <polygon points="0,-80 14,-26 66,-46 32,-4 72,26 22,22 20,72 -4,28 -46,62 -28,12 -76,2 -30,-16 -56,-60 -10,-30" fill="#ffd400"/>
-</g></g>
-<g transform="translate(1330 290)">
-  <rect x="-80" y="-70" width="160" height="104" rx="6" fill="#fff" stroke="#000" stroke-width="5"/>
-  <rect x="-34" y="-36" width="68" height="48" fill="none" stroke="#e8282b" stroke-width="5"/>
-  <rect x="-6" y="34" width="12" height="232" fill="#000"/>
-  <path d="M-48 44 L-34 100 M-24 48 L-18 104 M0 50 V106 M24 48 L18 104 M48 44 L34 100 M-34 100 H34 M-42 70 H42" stroke="#fff" stroke-width="3" fill="none"/>
-  <ellipse cx="0" cy="40" rx="52" ry="12" fill="none" stroke="#e8282b" stroke-width="7"/>
+<!-- subway sign + bottom decor -->
+<g transform="translate(378 312)" font-family="Archivo,sans-serif"><rect width="190" height="74" rx="8" fill="#111" stroke="#fff" stroke-width="3"/>
+  <g font-family="Bangers,Impact,sans-serif" font-size="20" text-anchor="middle" fill="#fff"><circle cx="26" cy="26" r="15" fill="#f47a20"/><text x="26" y="33">B</text><circle cx="62" cy="26" r="15" fill="#f47a20"/><text x="62" y="33">D</text><circle cx="98" cy="26" r="15" fill="#f47a20"/><text x="98" y="33">F</text><circle cx="134" cy="26" r="15" fill="#f47a20"/><text x="134" y="33">M</text></g>
+  <text x="12" y="62" font-weight="700" font-size="15" fill="#fff">to 42 St–Bryant Pk</text></g>
+<g transform="translate(127 924)"><rect x="-44" y="-6" width="88" height="40" rx="6" fill="#fff" stroke="#000" stroke-width="4"/><path d="M-44 4 q11 12 22 0 q11 12 22 0 q11 12 22 0 q11 12 22 0 V0 a6 6 0 0 0 -6 -6 h-76 a6 6 0 0 0 -6 6z" fill="#e8282b" stroke="#000" stroke-width="3"/><rect x="-14" y="-30" width="8" height="24" fill="#1f5ad6" stroke="#000" stroke-width="2"/><rect x="6" y="-30" width="8" height="24" fill="#f47a20" stroke="#000" stroke-width="2"/><path class="flame" d="M-10 -32 q-6 -8 0 -16 q6 8 0 16z" fill="#f47a20" stroke="#000" stroke-width="2"/><path class="flame" d="M10 -32 q-6 -8 0 -16 q6 8 0 16z" fill="#f47a20" stroke="#000" stroke-width="2"/></g>
+<g transform="translate(473 930) rotate(-5)" text-anchor="middle" font-family="Bangers,Impact,sans-serif"><text font-size="36" fill="#ffd400" stroke="#000" stroke-width="5" paint-order="stroke">SEE YOU</text><text y="36" font-size="36" fill="#fff" stroke="#000" stroke-width="5" paint-order="stroke">SUNDAY!</text></g>
+<!-- hoop by ANTO -->
+<g transform="translate(96 700)">
+  <g transform="translate(-10 -30)"><g id="burst" opacity="0"><polygon points="0,-90 16,-30 74,-52 36,-4 82,30 26,26 22,82 -4,32 -52,72 -32,14 -86,2 -32,-18 -62,-66 -10,-34" fill="#fff" stroke="#000" stroke-width="4"/><polygon points="0,-60 10,-20 48,-34 24,-2 54,20 16,16 14,54 -2,20 -34,46 -20,8 -56,0 -22,-12 -42,-44 -8,-22" fill="#ffd400"/></g></g>
+  <rect x="-60" y="-88" width="16" height="110" rx="3" fill="#fff" stroke="#000" stroke-width="4"/>
+  <rect x="-54" y="-60" width="4" height="40" fill="#e8282b"/>
+  <rect x="-58" y="22" width="10" height="140" fill="#000"/>
+  <path d="M-38 -14 L-30 30 M-18 -12 L-16 32 M2 -12 L0 32 M18 -14 L12 30 M-30 30 H12 M-34 10 H16" stroke="#fff" stroke-width="3" fill="none"/>
+  <ellipse cx="-12" cy="-16" rx="32" ry="8" fill="none" stroke="#e8282b" stroke-width="6"/>
 </g>
-<text id="plus" x="1440" y="300" font-family="Bangers,Impact,sans-serif" font-size="64" fill="#e8282b" stroke="#000" stroke-width="5" paint-order="stroke" opacity="0">+2</text>
-<g transform="translate(930 250) rotate(-12)"><text id="swish" font-family="Bangers,Impact,sans-serif" font-size="70" fill="#ffd400" stroke="#000" stroke-width="6" paint-order="stroke" opacity="0">SWISH!</text></g>
+<g transform="translate(30 800) rotate(-8)"><text id="swish" font-family="Bangers,Impact,sans-serif" font-size="46" fill="#ffd400" stroke="#000" stroke-width="5" paint-order="stroke" opacity="0">SWISH!</text></g>
+<text id="plus" x="176" y="740" font-family="Bangers,Impact,sans-serif" font-size="44" fill="#e8282b" stroke="#000" stroke-width="5" paint-order="stroke" opacity="0">+2</text>
 
-<g font-family="Bangers,Impact,sans-serif" font-size="32" fill="#fff" stroke="#000" stroke-width="5" paint-order="stroke" text-anchor="middle">
-  <text x="230" y="250">BRYANT PARK</text><text x="800" y="250">MACY'S WINDOWS</text><text x="1330" y="200">ANTO BBQ</text>
+<!-- info panels -->
+<g class="pnl stopbtn" id="pn0" data-i="0" tabindex="0" role="button" aria-label="Go to stop 1" font-family="Archivo,sans-serif">
+  <path d="M376 150 H586 V250 H392 L350 272 L376 238 Z" fill="#000" transform="translate(6 6)"/>
+  <path d="M376 150 H586 V250 H392 L350 272 L376 238 Z" class="card" fill="#fff" stroke="#000" stroke-width="4"/>
+  <rect x="376" y="132" width="132" height="34" fill="#e8282b" stroke="#000" stroke-width="4"/><text x="442" y="158" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="26" fill="#fff">1 · 4:30 PM</text>
+  <text x="392" y="196" font-weight="800" font-size="22">Bryant Park</text>
+  <text x="392" y="220" font-weight="500" font-size="16">Holiday market + ice rink</text>
+  <text x="392" y="241" font-weight="500" font-size="16">Meet at The Lodge</text>
 </g>
-<g class="stopbtn" data-i="0" tabindex="0" role="button" aria-label="Stop 1: Bryant Park"><circle cx="230" cy="295" r="28" fill="#fff" stroke="#000" stroke-width="5"/><text x="230" y="306" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="32">1</text></g>
-<g class="stopbtn" data-i="1" tabindex="0" role="button" aria-label="Stop 2: walk past Macy's"><circle cx="800" cy="295" r="28" fill="#fff" stroke="#000" stroke-width="5"/><text x="800" y="306" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="32">2</text></g>
-<g class="stopbtn" data-i="2" tabindex="0" role="button" aria-label="Stop 3: ANTO Korean BBQ"><circle cx="1160" cy="295" r="28" fill="#fff" stroke="#000" stroke-width="5"/><text x="1160" y="306" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="32">3</text></g>
+<g class="pnl stopbtn" id="pn1" data-i="1" tabindex="0" role="button" aria-label="Go to stop 2" font-family="Archivo,sans-serif">
+  <path d="M24 324 H226 V430 H246 L262 452 L210 430 H24 Z" fill="#000" transform="translate(6 6)"/>
+  <path d="M24 324 H226 V430 H246 L262 452 L210 430 H24 Z" class="card" fill="#fff" stroke="#000" stroke-width="4"/>
+  <rect x="24" y="306" width="132" height="34" fill="#1f5ad6" stroke="#000" stroke-width="4"/><text x="90" y="332" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="26" fill="#fff">2 · 5:15 PM</text>
+  <text x="40" y="370" font-weight="800" font-size="22">Walk south</text>
+  <text x="40" y="394" font-weight="500" font-size="16">Down 6th Ave, ~10 min</text>
+  <text x="40" y="415" font-weight="500" font-size="16">Macy's holiday windows</text>
+</g>
+<g class="pnl stopbtn" id="pn2" data-i="2" tabindex="0" role="button" aria-label="Go to stop 3" font-family="Archivo,sans-serif">
+  <path d="M376 650 H586 V790 H392 L350 812 L376 776 Z" fill="#000" transform="translate(6 6)"/>
+  <path d="M376 650 H586 V790 H392 L350 812 L376 776 Z" class="card" fill="#fff" stroke="#000" stroke-width="4"/>
+  <rect x="376" y="632" width="132" height="34" fill="#f47a20" stroke="#000" stroke-width="4"/><text x="442" y="658" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="26" fill="#fff">3 · 5:30 PM</text>
+  <text x="392" y="698" font-weight="800" font-size="22">ANTO BBQ</text>
+  <text x="392" y="722" font-weight="500" font-size="16">Korean BBQ · 37 W 32nd</text>
+  <text x="392" y="743" font-weight="500" font-size="16">Grilled at the table</text>
+  <text x="392" y="764" font-weight="500" font-size="16">Done around 7:15</text>
+</g>
 
-<!-- player: original character, front view, long hair -->
-<g id="player" transform="translate(230 560)"><g transform="scale(1.25)">
+
+<g id="player" transform="translate(300 288)"><g transform="scale(.8)">
   <ellipse cx="0" cy="2" rx="30" ry="5" fill="#000" opacity=".35"/>
   <path d="M-25 -156 Q-31 -118 -27 -100 L27 -100 Q31 -118 25 -156 Z" fill="#141414"/>
   <g id="legL"><rect x="-16" y="-60" width="11" height="54" rx="5" fill="#e9b98f" stroke="#000" stroke-width="2.5"/><rect x="-20" y="-9" width="18" height="10" rx="4" fill="#fff" stroke="#000" stroke-width="2.5"/></g>
@@ -213,16 +247,10 @@ button{font:inherit;cursor:pointer}
   <circle cx="-11.5" cy="-145" r="3" fill="#ff8a8a" opacity=".55"/><circle cx="11.5" cy="-145" r="3" fill="#ff8a8a" opacity=".55"/>
   <path d="M-5 -143 Q0 -138.5 5 -143" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
 </g></g>
-<g id="theball" transform="translate(282 534)"><g id="spin" transform="scale(.5)"><use href="#ball"/></g></g>
+<g id="theball"><g id="spin" transform="scale(.4)"><use href="#ball"/></g></g>
 </svg>
-  </div></div>
-  <div class="panel">
-    <div>
-      <div class="row"><span class="time bang" id="pTime">4:30 PM</span><h3 id="pTitle">Bryant Park Winter Village</h3></div>
-      <p class="what" id="pWhat">42nd St & 6th Ave. Meet at The Lodge by the ice rink, browse the holiday shops, group photo.</p>
-    </div>
-    <div class="nav"><button class="bang" id="prev">← BACK</button><button class="bang" id="next">NEXT →</button></div>
   </div>
+  <div class="nav"><button class="bang" id="prev">← BACK</button><button class="bang" id="next">NEXT →</button></div>
 </section>
 
 <section class="stage cakestage" id="s4" hidden>
@@ -271,58 +299,58 @@ const stops=[
 ];
 const ball=$('theball'),spin=$('spin'),player=$('player');
 const legL=$('legL'),legR=$('legR'),armR=$('armR'),armL=$('armL');
-const XS=[230,800,1200],FLOOR=534,HAND=448,S=1.25;
-let cur=0,busy=false,px=230,moving=0,phase=0,shooting=false,last=0;
+const YS=[288,610,852],PX=300,S=.8;
+let cur=0,busy=false,py=288,moving=0,phase=0,shooting=false,last=0;
 function pose(){
-  player.setAttribute('transform',`translate(${px} 560)`);
+  player.setAttribute('transform',`translate(${PX} ${py})`);
   const s=Math.sin(phase*1.6),lift=moving?6:0;
   legL.setAttribute('transform',`translate(0 ${-Math.max(0,s)*lift})`);
   legR.setAttribute('transform',`translate(0 ${-Math.max(0,-s)*lift})`);
   armL.setAttribute('transform',`rotate(${moving?s*10:0} -20 -122)`);
   if(shooting)return;
-  const b=Math.abs(Math.sin(phase));
+  const b=Math.abs(Math.sin(phase)),floor=py-14,hand=py-70;
   armR.setAttribute('transform',`rotate(${-(1-b)*16} 20 -122)`);
-  ball.setAttribute('transform',`translate(${px+42*S} ${FLOOR-(1-b)*(FLOOR-HAND)})`);
-  spin.setAttribute('transform',`scale(.5) rotate(${phase*40})`);
+  ball.setAttribute('transform',`translate(${PX+36} ${floor-(1-b)*(floor-hand)})`);
+  spin.setAttribute('transform',`scale(.4) rotate(${phase*40})`);
 }
 function loop(ts){const dt=Math.min(ts-(last||ts),50);last=ts;if(stageN===2){phase+=dt*(moving?.011:.007);pose()}requestAnimationFrame(loop)}
 if(!reduce)requestAnimationFrame(loop);
 function run(to,done){
-  const from=px;
-  if(reduce){px=to;pose();done();return}
-  const dur=Math.abs(to-from)*2.1;let t0=null;moving=1;
-  const step=ts=>{t0??=ts;const k=Math.min((ts-t0)/dur,1);const e=k<.5?2*k*k:1-((-2*k+2)**2)/2;px=from+(to-from)*e;if(k<1)requestAnimationFrame(step);else{moving=0;done()}};
+  const from=py;
+  if(reduce){py=to;pose();done();return}
+  const dur=Math.abs(to-from)*4;let t0=null;moving=1;
+  const step=ts=>{t0??=ts;const k=Math.min((ts-t0)/dur,1);const e=k<.5?2*k*k:1-((-2*k+2)**2)/2;py=from+(to-from)*e;if(k<1)requestAnimationFrame(step);else{moving=0;done()}};
   requestAnimationFrame(step);
 }
 function shoot(done){
   shooting=true;
-  armR.setAttribute('transform','rotate(-150 20 -122)');
-  const x0=px+20,y0=360,x1=1330,y1=330;
-  if(reduce){ball.setAttribute('transform',`translate(${x1} 400)`);done();return}
+  armL.setAttribute('transform','rotate(150 -20 -122)');
+  const x0=PX-20,y0=py-150,x1=84,y1=684;
+  if(reduce){ball.setAttribute('transform',`translate(${x1} 720)`);done();return}
   let t0=null;
   const step=ts=>{t0??=ts;const k=Math.min((ts-t0)/800,1);
-    let x,y;if(k<.8){const u=k/.8;x=x0+(x1-x0)*u;y=y0+(y1-y0)*u-150*4*u*(1-u)}else{const u=(k-.8)/.2;x=x1;y=y1+70*u}
-    ball.setAttribute('transform',`translate(${x} ${y})`);spin.setAttribute('transform',`scale(.5) rotate(${k*540})`);
+    let x,y;if(k<.8){const u=k/.8;x=x0+(x1-x0)*u;y=y0+(y1-y0)*u-120*4*u*(1-u)}else{const u=(k-.8)/.2;x=x1;y=y1+46*u}
+    ball.setAttribute('transform',`translate(${x} ${y})`);spin.setAttribute('transform',`scale(.4) rotate(${k*540})`);
     if(k<1)requestAnimationFrame(step);else done()};
   requestAnimationFrame(step);
 }
-function panel(i){const s=stops[i];$('pTime').textContent=s.t;$('pTime').style.background=s.c;$('pTitle').textContent=s.title;$('pWhat').textContent=s.what;$('prev').disabled=i===0;const n=$('next');n.textContent=i===2?'CAKE TIME →':'NEXT →';n.classList.toggle('cakebtn',i===2)}
+function panel(i){[0,1,2].forEach(k=>$('pn'+k).classList.toggle('on',k===i));$('prev').disabled=i===0;const n=$('next');n.textContent=i===2?'CAKE TIME →':'NEXT →';n.classList.toggle('cakebtn',i===2)}
 const FX=['swish','plus','burst'];
 function swish(){
   FX.forEach(id=>$(id).setAttribute('opacity','1'));
   if(reduce)return;
   $('burst').animate([{transform:'scale(.2)',opacity:1},{transform:'scale(1.15)',opacity:1,offset:.6},{transform:'scale(1.3)',opacity:0}],{duration:1000,fill:'forwards'});
-  $('plus').animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-80px)',opacity:0}],{duration:1500,fill:'forwards'});
+  $('plus').animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-60px)',opacity:0}],{duration:1500,fill:'forwards'});
   $('swish').animate([{transform:'scale(.3)'},{transform:'scale(1.1)'},{transform:'scale(1)'}],{duration:350});
 }
 function clearFx(){FX.forEach(id=>{const e=$(id);e.getAnimations().forEach(a=>a.cancel());e.setAttribute('opacity','0')})}
 function setStop(i,instant){
   if(busy)return;
-  clearFx();shooting=false;armR.removeAttribute('transform');
-  if(instant){cur=i;px=XS[i];pose();panel(i);return}
+  clearFx();shooting=false;armR.removeAttribute('transform');armL.removeAttribute('transform');
+  if(instant){cur=i;py=YS[i];pose();panel(i);return}
   if(i===cur)return;
   busy=true;
-  run(XS[i],()=>{cur=i;panel(i);if(i===2){shoot(()=>{swish();busy=false})}else busy=false});
+  run(YS[i],()=>{cur=i;panel(i);if(i===2){shoot(()=>{swish();busy=false})}else busy=false});
 }
 $('next').addEventListener('click',()=>{if(busy)return;if(cur===2)show(3);else setStop(cur+1)});
 $('prev').addEventListener('click',()=>setStop(Math.max(0,cur-1)));
