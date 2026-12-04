@@ -18,7 +18,7 @@
 html,body{height:100%;margin:0}
 body{background:#16161a;color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow:hidden}
 body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle,#2a2a33 1.5px,transparent 2px) 0 0/22px 22px;opacity:.6;pointer-events:none}
-.stage{position:fixed;inset:0;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(4vw,16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(4vw,16px,env(safe-area-inset-left,0px));animation:inSt .5s cubic-bezier(.2,.9,.3,1.2)}
+.stage{position:fixed;inset:0;z-index:1;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(4vw,16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(4vw,16px,env(safe-area-inset-left,0px));animation:inSt .5s cubic-bezier(.2,.9,.3,1.2)}
 .stage[hidden]{display:none!important}
 @keyframes inSt{from{opacity:0;transform:translateY(40px) scale(.96)}}
 button{font:inherit;cursor:pointer}
@@ -41,6 +41,8 @@ button{font:inherit;cursor:pointer}
 .env .flap{position:absolute;left:0;right:0;top:0;height:62%;z-index:3;transform-origin:top;transition:transform .5s ease-in,z-index 0s .25s}
 .env .flap i{position:absolute;inset:0;background:#c81e2b;clip-path:polygon(0 0,100% 0,50% 100%)}
 .env .seal{position:absolute;left:50%;top:62%;width:64px;height:64px;transform:translate(-50%,-50%);z-index:4;transition:opacity .2s}
+.env .stamp{position:absolute;right:5%;top:8%;width:15%;z-index:4;transform:rotate(6deg);transition:opacity .2s}
+.env.open .stamp{opacity:0}
 .env .to{position:absolute;left:0;right:0;bottom:12%;z-index:4;color:#fff;font-size:22px;-webkit-text-stroke:1px #000}
 .env.open{animation:none}
 .env.open .flap{transform:rotateX(180deg);z-index:0}
@@ -80,6 +82,7 @@ button{font:inherit;cursor:pointer}
 /* 4 cake */
 .cakestage{grid-template-rows:auto minmax(0,1fr) auto;text-align:center;gap:8px;padding-top:max(56px,env(safe-area-inset-top,0px))}
 .cakestage h2{margin:0;color:var(--y);font-size:clamp(34px,7vw,60px);line-height:1}
+.credit{margin:12px 0 0;color:#888;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 .cakestage .sub{color:#ccc;margin:4px 0 0;font-size:15px}
 .cakebox{min-height:0;height:100%;display:grid;place-items:center}
 .cakebox svg{height:100%;max-height:440px;width:auto;max-width:100%;cursor:pointer}
@@ -87,7 +90,9 @@ button{font:inherit;cursor:pointer}
 .out .flame{display:none}
 .out .smoke{animation:smoke 1.6s ease-out forwards}
 @keyframes smoke{0%{opacity:.9;transform:translateY(0)}100%{opacity:0;transform:translateY(-60px)}}
-.balloon{position:fixed;bottom:-140px;width:64px;height:80px;border-radius:50% 50% 48% 52%/55% 55% 45% 45%;border:3px solid #000;z-index:5;pointer-events:none;animation:rise linear forwards}
+.confetti{position:fixed;top:-20px;width:10px;height:16px;border:1.5px solid #000;z-index:50;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.balloon{position:fixed;bottom:-140px;width:64px;height:80px;border-radius:50% 50% 48% 52%/55% 55% 45% 45%;border:3px solid #000;z-index:0;pointer-events:none;animation:rise linear forwards}
 .balloon::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:60px;background:#ddd}
 .balloon.ball{background:radial-gradient(circle at 35% 30%,#ffb070,var(--org) 60%);border-radius:50%;height:64px}
 @keyframes rise{to{transform:translateY(-130vh) rotate(8deg)}}
@@ -108,6 +113,7 @@ button{font:inherit;cursor:pointer}
       <span class="flap"><i></i></span>
       <svg class="seal" viewBox="-44 -44 88 88" aria-hidden="true"><circle r="40" fill="#f47a20" stroke="#000" stroke-width="5"/><path d="M-40 0H40M0 -40V40M-28 -28Q-8 0 -28 28M28 -28Q8 0 28 28" stroke="#000" stroke-width="4" fill="none"/></svg>
       <span class="to bang">TO: THE SQUAD</span>
+      <svg class="stamp" viewBox="0 0 60 70" aria-hidden="true"><rect x="2" y="2" width="56" height="66" fill="#fff" stroke="#000" stroke-width="3" stroke-dasharray="5 3"/><rect x="9" y="9" width="42" height="40" fill="#1f5ad6"/><circle cx="30" cy="29" r="13" fill="#f47a20" stroke="#000" stroke-width="2.5"/><path d="M17 29h26M30 16v26" stroke="#000" stroke-width="2"/><text x="30" y="63" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="13">NYC · 20</text></svg>
     </button>
   </div>
 </section>
@@ -193,8 +199,6 @@ button{font:inherit;cursor:pointer}
   <path d="M-38 -14 L-30 30 M-18 -12 L-16 32 M2 -12 L0 32 M18 -14 L12 30 M-30 30 H12 M-34 10 H16" stroke="#fff" stroke-width="3" fill="none"/>
   <ellipse cx="-12" cy="-16" rx="32" ry="8" fill="none" stroke="#e8282b" stroke-width="6"/>
 </g>
-<g transform="translate(30 800) rotate(-8)"><text id="swish" font-family="Bangers,Impact,sans-serif" font-size="46" fill="#ffd400" stroke="#000" stroke-width="5" paint-order="stroke" opacity="0">SWISH!</text></g>
-<text id="plus" x="176" y="740" font-family="Bangers,Impact,sans-serif" font-size="44" fill="#e8282b" stroke="#000" stroke-width="5" paint-order="stroke" opacity="0">+2</text>
 
 <!-- info panels -->
 <g class="pnl stopbtn" id="pn0" data-i="0" tabindex="0" role="button" aria-label="Go to stop 1" font-family="Archivo,sans-serif">
@@ -224,6 +228,10 @@ button{font:inherit;cursor:pointer}
 </g>
 
 
+<g id="dogs" transform="translate(300 288)">
+  <g id="dog1"><ellipse cx="0" cy="2" rx="14" ry="3" fill="#000" opacity=".3"/><ellipse cx="0" cy="-12" rx="13" ry="10" fill="#d9a066" stroke="#000" stroke-width="2.5"/><path d="M10 -18 q10 -8 8 -16" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="-9" y="-6" width="4" height="8" fill="#d9a066" stroke="#000" stroke-width="2"/><rect x="5" y="-6" width="4" height="8" fill="#d9a066" stroke="#000" stroke-width="2"/><circle cx="-8" cy="-26" r="10" fill="#d9a066" stroke="#000" stroke-width="2.5"/><path d="M-16 -32 l-4 -10 l8 4z M-2 -34 l4 -10 l2 10z" fill="#a8703c" stroke="#000" stroke-width="2"/><ellipse cx="-8" cy="-22" rx="5" ry="3.5" fill="#fff"/><circle cx="-8" cy="-23.5" r="1.8" fill="#000"/><circle cx="-12" cy="-28" r="1.4" fill="#000"/><circle cx="-4" cy="-28" r="1.4" fill="#000"/><rect x="-14" y="-18" width="12" height="3" rx="1.5" fill="#e8282b"/></g>
+  <g id="dog2"><ellipse cx="0" cy="2" rx="12" ry="3" fill="#000" opacity=".3"/><ellipse cx="0" cy="-11" rx="11" ry="9" fill="#2a2a2a" stroke="#000" stroke-width="2.5"/><path d="M9 -16 q8 -2 9 -10" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="-8" y="-5" width="4" height="7" fill="#2a2a2a" stroke="#000" stroke-width="2"/><rect x="4" y="-5" width="4" height="7" fill="#2a2a2a" stroke="#000" stroke-width="2"/><circle cx="-7" cy="-23" r="9" fill="#2a2a2a" stroke="#000" stroke-width="2.5"/><path d="M-15 -27 q-6 6 -2 12 M1 -27 q6 6 2 12" stroke="#000" stroke-width="5" stroke-linecap="round" fill="none"/><ellipse cx="-7" cy="-19" rx="4.5" ry="3.5" fill="#fff"/><circle cx="-7" cy="-20.5" r="1.6" fill="#000"/><circle cx="-10.5" cy="-25" r="1.6" fill="#fff"/><circle cx="-3.5" cy="-25" r="1.6" fill="#fff"/><circle cx="-10.5" cy="-25" r=".8" fill="#000"/><circle cx="-3.5" cy="-25" r=".8" fill="#000"/><rect x="-12" y="-15" width="10" height="3" rx="1.5" fill="#1f5ad6"/></g>
+</g>
 <g id="player" transform="translate(300 288)"><g transform="scale(.8)">
   <ellipse cx="0" cy="2" rx="30" ry="5" fill="#000" opacity=".35"/>
   <path d="M-25 -156 Q-31 -118 -27 -100 L27 -100 Q31 -118 25 -156 Z" fill="#141414"/>
@@ -247,7 +255,10 @@ button{font:inherit;cursor:pointer}
   <circle cx="-11.5" cy="-145" r="3" fill="#ff8a8a" opacity=".55"/><circle cx="11.5" cy="-145" r="3" fill="#ff8a8a" opacity=".55"/>
   <path d="M-5 -143 Q0 -138.5 5 -143" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
 </g></g>
+<text id="xover" font-family="Bangers,Impact,sans-serif" font-size="28" fill="#fff" stroke="#000" stroke-width="5" paint-order="stroke" opacity="0">CROSSOVER!</text>
 <g id="theball"><g id="spin" transform="scale(.4)"><use href="#ball"/></g></g>
+<g transform="translate(128 664) rotate(-6)"><text id="swish" font-family="Bangers,Impact,sans-serif" font-size="42" fill="#ffd400" stroke="#000" stroke-width="5" paint-order="stroke" opacity="0" textLength="200" lengthAdjust="spacingAndGlyphs">SLAM DUNK!</text></g>
+<text id="plus" x="132" y="698" font-family="Bangers,Impact,sans-serif" fill="#e8282b" stroke="#000" stroke-width="5" paint-order="stroke" opacity="0" font-size="22" textLength="196" lengthAdjust="spacingAndGlyphs">DUNK GOAL: UNLOCKED</text>
 </svg>
   </div>
   <div class="nav"><button class="bang" id="prev">← BACK</button><button class="bang" id="next">NEXT →</button></div>
@@ -278,7 +289,7 @@ button{font:inherit;cursor:pointer}
       <path class="smoke" d="M240 72 q10 -14 0 -26 q-10 -12 0 -26" stroke="#ccc" stroke-width="5" fill="none" stroke-linecap="round"/>
     </svg>
   </div>
-  <div><button class="big bang" id="blow">BLOW!</button></div>
+  <div><button class="big bang" id="blow">BLOW!</button><p class="credit" id="credit" hidden>an LGD production · 2026</p></div>
 </section>
 
 <script>
@@ -286,10 +297,12 @@ button{font:inherit;cursor:pointer}
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let stageN=0;
+const CC=['#e8282b','#ffd400','#f47a20','#1f5ad6','#fff'];
+function confetti(n,small){if(reduce)return;for(let i=0;i<n;i++){const d=document.createElement('div');d.className='confetti';d.style.left=(small?30+Math.random()*40:Math.random()*100)+'vw';d.style.background=CC[i%5];d.style.animationDuration=(1.4+Math.random()*1.4)+'s';d.style.animationDelay=Math.random()*.3+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3400)}}
 const show=n=>{stageN=n;['s1','s2','s3','s4'].forEach((s,i)=>$(s).hidden=i!==n);$('again').hidden=n===0};
 
 const env=$('env');
-env.addEventListener('click',()=>{if(env.classList.contains('open'))return;env.classList.add('open');setTimeout(()=>show(1),reduce?100:1400)});
+env.addEventListener('click',()=>{if(env.classList.contains('open'))return;env.classList.add('open');setTimeout(()=>{show(1);confetti(45)},reduce?100:1400)});
 $('toMap').addEventListener('click',()=>{show(2);setStop(0,true)});
 
 const stops=[
@@ -297,60 +310,71 @@ const stops=[
  {t:'5:15 PM',c:'#1f5ad6',title:'Walk down to K-Town',what:'About 10 min down 6th Ave, past the Macy’s holiday windows at Herald Square.'},
  {t:'5:30 PM',c:'#f47a20',title:'ANTO Korean BBQ',what:'37 W 32nd St. Michelin Bib Gourmand. They grill it at the table. Done around 7:15.'}
 ];
-const ball=$('theball'),spin=$('spin'),player=$('player');
+const ball=$('theball'),spin=$('spin'),player=$('player'),dogs=$('dogs'),dog1=$('dog1'),dog2=$('dog2');
 const legL=$('legL'),legR=$('legR'),armR=$('armR'),armL=$('armL');
-const YS=[288,610,852],PX=300,S=.8;
-let cur=0,busy=false,py=288,moving=0,phase=0,shooting=false,last=0;
+const YS=[288,610,852],PX0=300;
+let xT=0,cur=0,busy=false,px=PX0,py=288,moving=0,phase=0,shooting=false,last=0,side=1;
 function pose(){
-  player.setAttribute('transform',`translate(${PX} ${py})`);
+  player.setAttribute('transform',`translate(${px} ${py})`);
   const s=Math.sin(phase*1.6),lift=moving?6:0;
   legL.setAttribute('transform',`translate(0 ${-Math.max(0,s)*lift})`);
   legR.setAttribute('transform',`translate(0 ${-Math.max(0,-s)*lift})`);
-  armL.setAttribute('transform',`rotate(${moving?s*10:0} -20 -122)`);
+  const hop=moving?Math.abs(Math.sin(phase*2.2))*7:Math.abs(Math.sin(phase*.6))*2;
+  dogs.setAttribute('transform',`translate(${PX0} ${py})`);
+  dog1.setAttribute('transform',`translate(-52 ${-hop}) scale(1.35)`);dog2.setAttribute('transform',`translate(-84 ${-10-Math.abs(Math.sin(phase*2.2+1))*(moving?7:2)}) scale(1.3)`);
+  $('xover').setAttribute('transform',`translate(${px+(side>0?-150:28)} ${py-118}) rotate(-8)`);
   if(shooting)return;
   const b=Math.abs(Math.sin(phase)),floor=py-14,hand=py-70;
-  armR.setAttribute('transform',`rotate(${-(1-b)*16} 20 -122)`);
-  ball.setAttribute('transform',`translate(${PX+36} ${floor-(1-b)*(floor-hand)})`);
+  const dr=side>0?armR:armL,fr=side>0?armL:armR;
+  dr.setAttribute('transform',`rotate(${-(1-b)*16*side} ${20*side} -122)`);
+  fr.setAttribute('transform',`rotate(${moving?s*10:0} ${-20*side} -122)`);
+  ball.setAttribute('transform',`translate(${px+36*side} ${floor-(1-b)*(floor-hand)})`);
   spin.setAttribute('transform',`scale(.4) rotate(${phase*40})`);
 }
 function loop(ts){const dt=Math.min(ts-(last||ts),50);last=ts;if(stageN===2){phase+=dt*(moving?.011:.007);pose()}requestAnimationFrame(loop)}
 if(!reduce)requestAnimationFrame(loop);
+function pop(id,x,y){const e=$(id);e.setAttribute('transform',`translate(${x} ${y}) rotate(-8)`);e.setAttribute('opacity','1');if(!reduce)e.animate([{opacity:0,transform:`translate(${x}px,${y}px) rotate(-8deg) scale(.3)`},{opacity:1,transform:`translate(${x}px,${y}px) rotate(-8deg) scale(1.1)`,offset:.25},{opacity:1,transform:`translate(${x}px,${y}px) rotate(-8deg) scale(1)`,offset:.8},{opacity:0,transform:`translate(${x}px,${y}px) rotate(-8deg) scale(1)`}],{duration:1100,fill:'forwards'})}
 function run(to,done){
-  const from=py;
+  const from=py;side=-side;armR.removeAttribute('transform');armL.removeAttribute('transform');
+  xT=performance.now();const xo=$('xover');xo.setAttribute('opacity','1');if(!reduce)xo.animate([{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.75},{opacity:0}],{duration:1300,fill:'forwards'});
   if(reduce){py=to;pose();done();return}
   const dur=Math.abs(to-from)*4;let t0=null;moving=1;
   const step=ts=>{t0??=ts;const k=Math.min((ts-t0)/dur,1);const e=k<.5?2*k*k:1-((-2*k+2)**2)/2;py=from+(to-from)*e;if(k<1)requestAnimationFrame(step);else{moving=0;done()}};
   requestAnimationFrame(step);
 }
-function shoot(done){
+function dunk(done){
   shooting=true;
-  armL.setAttribute('transform','rotate(150 -20 -122)');
-  const x0=PX-20,y0=py-150,x1=84,y1=684;
-  if(reduce){ball.setAttribute('transform',`translate(${x1} 720)`);done();return}
+  armL.setAttribute('transform','rotate(160 -20 -122)');armR.setAttribute('transform','rotate(-30 20 -122)');
+  const x0=px,y0=py,xp=124,yp=812;
+  const put=()=>ball.setAttribute('transform',`translate(${px-22} ${py-132})`);
+  if(reduce){px=xp;py=yp;pose();put();done();return}
   let t0=null;
-  const step=ts=>{t0??=ts;const k=Math.min((ts-t0)/800,1);
-    let x,y;if(k<.8){const u=k/.8;x=x0+(x1-x0)*u;y=y0+(y1-y0)*u-120*4*u*(1-u)}else{const u=(k-.8)/.2;x=x1;y=y1+46*u}
-    ball.setAttribute('transform',`translate(${x} ${y})`);spin.setAttribute('transform',`scale(.4) rotate(${k*540})`);
-    if(k<1)requestAnimationFrame(step);else done()};
+  const step=ts=>{t0??=ts;const t=ts-t0;
+    if(t<650){const u=t/650,e=1-(1-u)**2;px=x0+(xp-x0)*e;py=y0+(yp-y0)*e-90*4*u*(1-u);pose();put();spin.setAttribute('transform',`scale(.4) rotate(${u*360})`)}
+    else if(t<900){px=xp;py=yp;pose();const u=(t-650)/250;ball.setAttribute('transform',`translate(${84} ${684+u*50})`)}
+    else if(t<1250){const u=(t-900)/350;px=xp+16*u;py=yp+(852-yp)*u*u;pose();ball.setAttribute('transform',`translate(${84+u*30} ${734+u*100})`)}
+    else{done();return}
+    requestAnimationFrame(step)};
   requestAnimationFrame(step);
 }
 function panel(i){[0,1,2].forEach(k=>$('pn'+k).classList.toggle('on',k===i));$('prev').disabled=i===0;const n=$('next');n.textContent=i===2?'CAKE TIME →':'NEXT →';n.classList.toggle('cakebtn',i===2)}
 const FX=['swish','plus','burst'];
 function swish(){
   FX.forEach(id=>$(id).setAttribute('opacity','1'));
+  confetti(28,true);
   if(reduce)return;
   $('burst').animate([{transform:'scale(.2)',opacity:1},{transform:'scale(1.15)',opacity:1,offset:.6},{transform:'scale(1.3)',opacity:0}],{duration:1000,fill:'forwards'});
-  $('plus').animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-60px)',opacity:0}],{duration:1500,fill:'forwards'});
+  $('plus').animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-40px)',opacity:1,offset:.7},{transform:'translateY(-50px)',opacity:0}],{duration:2600,fill:'forwards'});
   $('swish').animate([{transform:'scale(.3)'},{transform:'scale(1.1)'},{transform:'scale(1)'}],{duration:350});
 }
-function clearFx(){FX.forEach(id=>{const e=$(id);e.getAnimations().forEach(a=>a.cancel());e.setAttribute('opacity','0')})}
+function clearFx(){[...FX,'xover'].forEach(id=>{const e=$(id);e.getAnimations().forEach(a=>a.cancel());e.setAttribute('opacity','0')})}
 function setStop(i,instant){
   if(busy)return;
-  clearFx();shooting=false;armR.removeAttribute('transform');armL.removeAttribute('transform');
+  clearFx();shooting=false;armR.removeAttribute('transform');armL.removeAttribute('transform');px=PX0;
   if(instant){cur=i;py=YS[i];pose();panel(i);return}
-  if(i===cur)return;
+  if(i===cur){pose();return}
   busy=true;
-  run(YS[i],()=>{cur=i;panel(i);if(i===2){shoot(()=>{swish();busy=false})}else busy=false});
+  run(YS[i],()=>{cur=i;panel(i);if(i===2){dunk(()=>{swish();busy=false})}else busy=false});
 }
 $('next').addEventListener('click',()=>{if(busy)return;if(cur===2)show(3);else setStop(cur+1)});
 $('prev').addEventListener('click',()=>setStop(Math.max(0,cur-1)));
@@ -360,8 +384,8 @@ panel(0);
 const cake=$('cake');let blown=false;
 function balloons(){if(reduce)return;const cols=['#e8282b','#ffd400','#1f5ad6','ball','#e8282b','#ffd400','ball','#1f5ad6','#e8282b','#ffd400','#1f5ad6','ball'];
   cols.forEach((c,i)=>{const b=document.createElement('div');b.className='balloon'+(c==='ball'?' ball':'');if(c!=='ball')b.style.background=`radial-gradient(circle at 35% 30%,#ffffff88,${c} 55%)`;b.style.left=(2+i*8+Math.random()*3)+'vw';b.style.animationDuration=(4+Math.random()*2.5)+'s';b.style.animationDelay=(Math.random()*1.2)+'s';document.body.appendChild(b);setTimeout(()=>b.remove(),8500)})}
-function blow(){if(blown)return;blown=true;cake.classList.add('out');$('cTitle').textContent='HAPPY 20TH, RICKY!';$('cSub').textContent='Wish made. See you Sunday!';$('blow').textContent='↺ PLAY AGAIN';balloons()}
-function resetCake(){blown=false;cake.classList.remove('out');$('cTitle').textContent='MAKE A WISH, RICKY!';$('cSub').textContent='Tap the cake to blow out the candles';$('blow').textContent='BLOW!'}
+function blow(){if(blown)return;blown=true;cake.classList.add('out');$('cTitle').textContent='HAPPY 20TH, RICKY!';$('cSub').textContent='Season 20 starts now. See you Sunday!';$('blow').textContent='↺ PLAY AGAIN';$('credit').hidden=false;balloons();confetti(30)}
+function resetCake(){blown=false;$('credit').hidden=true;cake.classList.remove('out');$('cTitle').textContent='MAKE A WISH, RICKY!';$('cSub').textContent='Tap the cake to blow out the candles';$('blow').textContent='BLOW!'}
 cake.addEventListener('click',blow);
 cake.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();blow()}});
 $('blow').addEventListener('click',()=>{if(blown){resetCake();env.classList.remove('open');show(0)}else blow()});
