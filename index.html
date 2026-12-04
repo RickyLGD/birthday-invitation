@@ -8,23 +8,29 @@
 <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: playful comic-book invite for friends
-   IDEA a mailed comic invite: envelope sealed with a basketball, card pops out, then a route you dribble along
-   PICTURE stage 1 the envelope; stage 2 the invite card; stage 3 a landscape Midtown map where the ball bounces stop to stop and dunks at dinner
+   IDEA a comic invite told in four taps: envelope, invite card, dribble route, birthday cake
+   PICTURE each screen is one object: envelope / card with cake / Midtown map with a front-facing player / big cake with 2-0 candles
    COLOUR comic yellow, red lead, basketball orange, black ink, blue skyline; dark room behind
    TYPE Bangers display + Archivo text
-   LAYOUT one stage at a time, centred; map full width up to 1300px with detail panel under it */
+   LAYOUT one screen at a time, no scrolling; each screen fills the viewport and a tap moves on */
 :root{color-scheme:light;--y:#ffd400;--red:#e8282b;--org:#f47a20;--blue:#1f5ad6;--ink:#111}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:#16161a;color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+html,body{height:100%;margin:0}
+body{background:#16161a;color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow:hidden}
 body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle,#2a2a33 1.5px,transparent 2px) 0 0/22px 22px;opacity:.6;pointer-events:none}
-.stage{position:relative;min-height:100%;display:grid;place-items:center;padding-block:32px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.stage{position:fixed;inset:0;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(4vw,16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(4vw,16px,env(safe-area-inset-left,0px));animation:inSt .5s cubic-bezier(.2,.9,.3,1.2)}
+.stage[hidden]{display:none!important}
+@keyframes inSt{from{opacity:0;transform:translateY(40px) scale(.96)}}
 button{font:inherit;cursor:pointer}
 .bang{font-family:Bangers,Impact,sans-serif;letter-spacing:.02em;font-weight:400}
+.big{background:var(--red);color:#fff;border:4px solid #000;box-shadow:5px 5px 0 #000;padding:10px 22px;font-size:clamp(22px,6vw,28px);white-space:nowrap;transition:transform .1s}
+.big:hover{transform:translate(-2px,-2px)}
+.big:active{transform:translate(4px,4px);box-shadow:1px 1px 0 #000}
+.corner{position:fixed;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:20;background:#000;color:#fff;border:2px solid #555;border-radius:20px;padding:4px 12px;font-size:13px}
 
-/* envelope */
+/* 1 envelope */
 .envwrap{display:grid;justify-items:center;gap:22px;text-align:center}
-.hint{color:#fff;font-size:28px;margin:0}
+.hint{color:#fff;font-size:30px;margin:0}
 .hint small{display:block;font:500 15px Archivo,sans-serif;color:#bbb;letter-spacing:0}
 .env{position:relative;width:min(380px,84vw);aspect-ratio:3/2;border:0;padding:0;background:none;perspective:900px;animation:wobble 2.4s ease-in-out infinite}
 .env .back{position:absolute;inset:0;background:var(--red);border:4px solid #000;border-radius:6px}
@@ -42,50 +48,67 @@ button{font:inherit;cursor:pointer}
 .env.open .card{transform:translateY(-72%) rotate(-3deg)}
 @keyframes wobble{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-6px)}}
 
-/* invite card */
-.invite{width:min(560px,100%);background:var(--y);border:5px solid #000;box-shadow:12px 12px 0 var(--red);padding:28px 28px 30px;position:relative;text-align:center;animation:pop .5s cubic-bezier(.2,.9,.3,1.4)}
+/* 2 invite */
+.invite{width:min(540px,100%);max-height:100%;overflow:auto;background:var(--y);border:5px solid #000;box-shadow:12px 12px 0 var(--red);padding:18px 22px 22px;position:relative;text-align:center}
 .invite::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#f2a900 2.6px,transparent 3px) 0 0/16px 16px;opacity:.5;pointer-events:none}
 .invite>*{position:relative}
-.invite .tag{display:inline-block;background:#000;color:#fff;padding:4px 14px;font-size:24px;transform:rotate(-3deg)}
-.invite h1{margin:14px 0 4px;font-size:clamp(56px,14vw,96px);line-height:.95;color:var(--red);-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:5px 5px 0 #000}
-.invite .date{font-size:clamp(28px,6vw,38px);margin:10px 0 2px}
-.invite p{margin:4px 0;font-weight:700}
-.invite .tbc{display:inline-block;background:#fff;border:3px solid #000;border-radius:18px;padding:4px 14px;margin-top:10px;font-weight:700;font-size:15px}
-.big{margin-top:22px;background:var(--red);color:#fff;border:4px solid #000;box-shadow:5px 5px 0 #000;padding:12px 24px;font-size:28px;transition:transform .1s}
-.big:hover{transform:translate(-2px,-2px)}
-.big:active{transform:translate(4px,4px);box-shadow:1px 1px 0 #000}
-@keyframes pop{from{transform:scale(.3) rotate(-10deg);opacity:0}}
+.invite .mini-cake{width:90px;height:79px;display:block;margin:0 auto 4px}
+.invite .tag{display:inline-block;background:#000;color:#fff;padding:3px 14px;font-size:22px;transform:rotate(-3deg)}
+.invite h1{margin:10px 0 2px;font-size:clamp(46px,12vw,80px);line-height:.95;color:var(--red);-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:5px 5px 0 #000}
+.invite .date{font-size:clamp(24px,6vw,34px);margin:8px 0 0}
+.invite p{margin:2px 0;font-weight:700}
+.invite .small{font-weight:500;font-size:14px;color:#333;margin-top:8px}
+.invite .tbc{display:inline-block;background:#fff;border:3px solid #000;border-radius:18px;padding:2px 12px;margin-top:8px;font-weight:700;font-size:14px}
+.invite .big{margin-top:14px}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .35s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scale(.85,1.12) skewX(4deg)}}
 
-/* map */
-.mapstage{place-items:start center}
-.mapcol{width:min(1300px,100%);display:grid;gap:16px}
-.mhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 20px;color:#fff}
-.mhead h2{margin:0;font-size:clamp(34px,6vw,54px);line-height:1;color:var(--y)}
-.mhead p{margin:0;color:#bbb;font-size:15px}
-.map{border:4px solid #000;box-shadow:8px 8px 0 var(--red);background:var(--y);aspect-ratio:16/7}
+/* 3 map */
+.mapstage{grid-template-rows:auto minmax(0,1fr) auto;place-items:stretch;gap:12px;padding-top:max(56px,env(safe-area-inset-top,0px))}
+.mhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:4px 16px;color:#fff}
+.turn{display:none}
+@media(max-width:640px) and (orientation:portrait){.turn{display:block;color:var(--y)!important}}
+.mhead h2{margin:0;font-size:clamp(30px,5vw,46px);line-height:1;color:var(--y)}
+.mhead p{margin:0;color:#bbb;font-size:14px}
+.mapbox{display:grid;place-items:center;min-height:0}
+.map{width:100%;max-height:100%;aspect-ratio:16/7;border:4px solid #000;box-shadow:8px 8px 0 var(--red);background:var(--y);overflow:hidden}
 .map svg{display:block;width:100%;height:100%}
 .stopbtn{cursor:pointer}
 .stopbtn:focus{outline:none}
-.stopbtn:focus-visible circle.ring{stroke:#fff}
-.panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:#fff;border:4px solid #000;box-shadow:6px 6px 0 #000;padding:18px 20px}
-.panel .time{display:inline-block;color:#fff;border:3px solid #000;padding:2px 12px;font-size:28px}
-.panel h3{margin:8px 0 2px;font-size:clamp(22px,4vw,30px);line-height:1.15}
-.panel .where{margin:0;font-weight:700}
-.panel .what{margin:4px 0 0;color:#444}
-.nav{display:flex;gap:10px}
-.nav button{background:var(--y);border:3px solid #000;box-shadow:3px 3px 0 #000;font-size:24px;padding:6px 16px;min-height:48px}
+.stopbtn:focus-visible circle{stroke:#fff}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;align-items:center;background:#fff;border:4px solid #000;box-shadow:6px 6px 0 #000;padding:12px 16px}
+.panel .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.panel .time{color:#fff;border:3px solid #000;padding:0 10px;font-size:24px;white-space:nowrap}
+.panel h3{margin:0;font-size:clamp(19px,3vw,26px);line-height:1.15}
+.panel .what{margin:4px 0 0;color:#444;font-size:15px}
+.nav{display:flex;gap:8px}
+.nav button{background:var(--y);border:3px solid #000;box-shadow:3px 3px 0 #000;font-size:22px;padding:4px 14px;min-height:46px;white-space:nowrap}
 .nav button:active{transform:translate(3px,3px);box-shadow:none}
 .nav button:disabled{opacity:.35;cursor:default}
-.tips{display:flex;flex-wrap:wrap;gap:8px}
-.tips span{background:#000;color:var(--y);border:2px solid var(--y);padding:4px 12px;font-weight:700;font-size:14px}
-.again{justify-self:start;background:none;border:0;color:#bbb;text-decoration:underline;padding:6px 0;font-size:14px}
-@media(max-width:640px){.panel{grid-template-columns:minmax(0,1fr)}.nav{justify-content:space-between}.nav button{flex:1}}
-.confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:50;pointer-events:none;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-@media(prefers-reduced-motion:reduce){.env{animation:none}.invite{animation:none}}
+.nav .cakebtn{background:var(--red);color:#fff}
+.mapstage>*{max-width:1300px;width:100%;justify-self:center}
+@media(max-width:640px){.panel{grid-template-columns:minmax(0,1fr)}.nav button{flex:1}.panel .what{font-size:14px}}
+
+/* 4 cake */
+.cakestage{grid-template-rows:auto minmax(0,1fr) auto;text-align:center;gap:8px;padding-top:max(56px,env(safe-area-inset-top,0px))}
+.cakestage h2{margin:0;color:var(--y);font-size:clamp(34px,7vw,60px);line-height:1}
+.cakestage .sub{color:#ccc;margin:4px 0 0;font-size:15px}
+.cakebox{min-height:0;height:100%;display:grid;place-items:center}
+.cakebox svg{height:100%;max-height:440px;width:auto;max-width:100%;cursor:pointer}
+.smoke{opacity:0}
+.out .flame{display:none}
+.out .smoke{animation:smoke 1.6s ease-out forwards}
+@keyframes smoke{0%{opacity:.9;transform:translateY(0)}100%{opacity:0;transform:translateY(-60px)}}
+.balloon{position:fixed;bottom:-140px;width:64px;height:80px;border-radius:50% 50% 48% 52%/55% 55% 45% 45%;border:3px solid #000;z-index:5;pointer-events:none;animation:rise linear forwards}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:60px;background:#ddd}
+.balloon.ball{background:radial-gradient(circle at 35% 30%,#ffb070,var(--org) 60%);border-radius:50%;height:64px}
+@keyframes rise{to{transform:translateY(-130vh) rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){.env,.stage,.flame{animation:none}}
 </style>
 </head>
 <body>
+
+<button class="corner" id="again" hidden>↺ Start over</button>
 
 <section class="stage" id="s1">
   <div class="envwrap">
@@ -103,20 +126,28 @@ button{font:inherit;cursor:pointer}
 
 <section class="stage" id="s2" hidden>
   <div class="invite">
+    <svg class="mini-cake" viewBox="0 0 96 84" aria-hidden="true">
+      <rect x="10" y="44" width="76" height="34" rx="6" fill="#fff" stroke="#000" stroke-width="3"/>
+      <path d="M10 52 q8 8 15 0 q8 8 15 0 q8 8 15 0 q8 8 15 0 q8 8 16 0 V48 a6 6 0 0 0 -6 -4 H16 a6 6 0 0 0 -6 4z" fill="#e8282b" stroke="#000" stroke-width="3"/>
+      <rect x="3" y="76" width="90" height="6" rx="3" fill="#1f5ad6" stroke="#000" stroke-width="2.5"/>
+      <rect x="32" y="22" width="10" height="22" fill="#1f5ad6" stroke="#000" stroke-width="2.5"/><rect x="54" y="22" width="10" height="22" fill="#f47a20" stroke="#000" stroke-width="2.5"/>
+      <path class="flame" d="M37 20 q-6 -8 0 -16 q6 8 0 16z" fill="#f47a20" stroke="#000" stroke-width="2"/>
+      <path class="flame" d="M59 20 q-6 -8 0 -16 q6 8 0 16z" fill="#f47a20" stroke="#000" stroke-width="2"/>
+    </svg>
     <span class="tag bang">YOU'RE INVITED</span>
     <h1 class="bang">RICKY HAS<br>TURNED 20!</h1>
-    <div class="date bang">SUNDAY · DEC 6</div>
+    <div class="date bang">SUNDAY · DEC 6 · MIDTOWN</div>
     <p>Holiday market → Midtown walk → Korean BBQ</p>
-    <span class="tbc">Time TBC: Ricky will confirm</span><br>
+    <span class="tbc">Time TBC: Ricky will confirm</span>
+    <p class="small">Dress warm · About $50–70 per person · B/D/F/M to 42 St–Bryant Park</p>
     <button class="big bang" id="toMap">SEE THE ROUTE →</button>
   </div>
 </section>
 
 <section class="stage mapstage" id="s3" hidden>
-  <div class="mapcol">
-    <div class="mhead"><h2 class="bang">THE GAME PLAN</h2><p>Tap a ball or hit Next to dribble along</p></div>
-    <div class="map">
-<svg viewBox="0 0 1600 700" id="msvg" role="img" aria-label="Route map: Bryant Park, walk down 6th Ave past Macy's, ANTO Korean BBQ">
+  <div class="mhead"><h2 class="bang">THE GAME PLAN</h2><p>Tap a number or hit Next</p><p class="turn">Turn your phone sideways for a bigger map</p></div>
+  <div class="mapbox"><div class="map">
+<svg viewBox="0 0 1600 700" role="img" aria-label="Route map: Bryant Park, walk down 6th Ave past Macy's, ANTO Korean BBQ">
 <defs>
   <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><circle cx="9" cy="9" r="3.2" fill="#f2a900"/></pattern>
   <pattern id="dd" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.6" fill="#000" opacity=".22"/></pattern>
@@ -126,147 +157,187 @@ button{font:inherit;cursor:pointer}
 <g stroke="#fff" stroke-width="10" opacity=".5"><path d="M0 30 L520 220"/><path d="M60 0 L560 190"/></g>
 <path id="sky" d="M0 560 V430 h70 v-60 h60 v90 h50 v-140 h30 l15 -40 l15 40 h30 v150 h80 v-90 h60 v120 h70 v-200 h20 v-60 h10 v-40 h10 v40 h10 v60 h20 v200 h60 v-110 h90 v80 h70 v-160 h60 v-50 h40 v50 h20 v190 h80 v-120 h70 v90 h60 v-170 l30 -30 l30 30 v170 h70 v-80 h80 v110 h60 v-140 h70 v160 h80 V560 Z" fill="#1f5ad6"/>
 <use href="#sky" fill="url(#dd)"/>
-<rect y="556" width="1600" height="144" fill="#111"/>
-<rect y="556" width="1600" height="10" fill="#000"/>
-<g stroke="#ffd400" stroke-width="6" stroke-dasharray="40 30" opacity=".8"><path d="M0 630 H1600"/></g>
-<text x="40" y="618" class="bang" font-family="Bangers,Impact,sans-serif" font-size="30" fill="#fff">6TH AVE ↓ SOUTH</text>
+<rect y="556" width="1600" height="144" fill="#111"/><rect y="556" width="1600" height="10" fill="#000"/>
+<g stroke="#ffd400" stroke-width="6" stroke-dasharray="40 30" opacity=".8"><path d="M0 640 H1600"/></g>
+<path d="M230 600 H1200" stroke="#fff" stroke-width="7" stroke-dasharray="4 18" stroke-linecap="round"/>
+<g font-family="Bangers,Impact,sans-serif" font-size="28" fill="#fff"><text x="40" y="682">6TH AVE ↓ SOUTH</text><text x="515" y="682" text-anchor="middle">~10 MIN WALK</text></g>
 
-<!-- burst -->
 <g transform="translate(1460 110) scale(.7)">
   <polygon points="0,-130 30,-78 92,-104 78,-42 136,-24 88,16 122,72 58,70 46,132 0,92 -46,132 -58,70 -122,72 -88,16 -136,-24 -78,-42 -92,-104 -30,-78" fill="#e8282b" stroke="#000" stroke-width="6"/>
   <text x="0" y="-18" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="46" fill="#fff">SUNDAY</text>
   <text x="0" y="40" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="70" fill="#ffd400" stroke="#000" stroke-width="3" paint-order="stroke">DEC 6</text>
 </g>
 
-<!-- hoop -->
-<g id="hoop" transform="translate(1330 290)">
+<g transform="translate(1330 330)"><g id="burst" opacity="0">
+  <polygon points="0,-120 22,-40 100,-70 48,-6 110,40 34,34 30,110 -6,44 -70,96 -42,20 -116,4 -44,-24 -84,-90 -14,-46" fill="#fff" stroke="#000" stroke-width="5"/>
+  <polygon points="0,-80 14,-26 66,-46 32,-4 72,26 22,22 20,72 -4,28 -46,62 -28,12 -76,2 -30,-16 -56,-60 -10,-30" fill="#ffd400"/>
+</g></g>
+<g transform="translate(1330 290)">
   <rect x="-80" y="-70" width="160" height="104" rx="6" fill="#fff" stroke="#000" stroke-width="5"/>
   <rect x="-34" y="-36" width="68" height="48" fill="none" stroke="#e8282b" stroke-width="5"/>
-  <rect x="-6" y="34" width="12" height="236" fill="#000"/>
-  <g id="net"><path d="M-48 44 L-34 100 M-24 48 L-18 104 M0 50 V106 M24 48 L18 104 M48 44 L34 100 M-34 100 H34 M-42 70 H42" stroke="#fff" stroke-width="3" fill="none"/></g>
+  <rect x="-6" y="34" width="12" height="232" fill="#000"/>
+  <path d="M-48 44 L-34 100 M-24 48 L-18 104 M0 50 V106 M24 48 L18 104 M48 44 L34 100 M-34 100 H34 M-42 70 H42" stroke="#fff" stroke-width="3" fill="none"/>
   <ellipse cx="0" cy="40" rx="52" ry="12" fill="none" stroke="#e8282b" stroke-width="7"/>
 </g>
+<text id="plus" x="1440" y="300" font-family="Bangers,Impact,sans-serif" font-size="64" fill="#e8282b" stroke="#000" stroke-width="5" paint-order="stroke" opacity="0">+2</text>
+<g transform="translate(930 250) rotate(-12)"><text id="swish" font-family="Bangers,Impact,sans-serif" font-size="70" fill="#ffd400" stroke="#000" stroke-width="6" paint-order="stroke" opacity="0">SWISH!</text></g>
 
-<!-- footpath -->
-<path d="M230 592 H1200" stroke="#fff" stroke-width="7" stroke-dasharray="4 18" stroke-linecap="round"/>
-<g fill="#fff" font-family="Bangers,Impact,sans-serif" font-size="26" text-anchor="middle"><text x="515" y="676">~10 MIN WALK</text></g>
-
-<!-- labels + stop badges -->
 <g font-family="Bangers,Impact,sans-serif" font-size="32" fill="#fff" stroke="#000" stroke-width="5" paint-order="stroke" text-anchor="middle">
-  <text x="230" y="290">BRYANT PARK</text>
-  <text x="800" y="290">MACY'S WINDOWS</text>
-  <text x="1330" y="200">ANTO BBQ</text>
+  <text x="230" y="250">BRYANT PARK</text><text x="800" y="250">MACY'S WINDOWS</text><text x="1330" y="200">ANTO BBQ</text>
 </g>
-<g class="stopbtn" data-i="0" tabindex="0" role="button" aria-label="Stop 1: Bryant Park"><circle class="ring" cx="230" cy="335" r="28" fill="#fff" stroke="#000" stroke-width="5"/><text x="230" y="346" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="32">1</text></g>
-<g class="stopbtn" data-i="1" tabindex="0" role="button" aria-label="Stop 2: walk past Macy's"><circle class="ring" cx="800" cy="335" r="28" fill="#fff" stroke="#000" stroke-width="5"/><text x="800" y="346" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="32">2</text></g>
-<g class="stopbtn" data-i="2" tabindex="0" role="button" aria-label="Stop 3: ANTO Korean BBQ"><circle class="ring" cx="1160" cy="335" r="28" fill="#fff" stroke="#000" stroke-width="5"/><text x="1160" y="346" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="32">3</text><rect x="1250" y="220" width="160" height="104" fill="transparent"/></g>
+<g class="stopbtn" data-i="0" tabindex="0" role="button" aria-label="Stop 1: Bryant Park"><circle cx="230" cy="295" r="28" fill="#fff" stroke="#000" stroke-width="5"/><text x="230" y="306" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="32">1</text></g>
+<g class="stopbtn" data-i="1" tabindex="0" role="button" aria-label="Stop 2: walk past Macy's"><circle cx="800" cy="295" r="28" fill="#fff" stroke="#000" stroke-width="5"/><text x="800" y="306" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="32">2</text></g>
+<g class="stopbtn" data-i="2" tabindex="0" role="button" aria-label="Stop 3: ANTO Korean BBQ"><circle cx="1160" cy="295" r="28" fill="#fff" stroke="#000" stroke-width="5"/><text x="1160" y="306" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="32">3</text></g>
 
-<text id="swish" x="930" y="250" font-family="Bangers,Impact,sans-serif" font-size="70" fill="#ffd400" stroke="#000" stroke-width="6" paint-order="stroke" transform="rotate(-12 930 250)" opacity="0">SWISH!</text>
-
-<!-- player (original character) -->
-<g id="player" transform="translate(230 556)">
-  <ellipse cx="0" cy="2" rx="34" ry="6" fill="#000" opacity=".35"/>
-  <g id="legB2"><path d="M0 -62 L0 -8" stroke="#8a5a3c" stroke-width="13" stroke-linecap="round"/><path d="M-6 -4 h22 a6 6 0 0 1 0 8 h-22z" fill="#fff" stroke="#000" stroke-width="3"/></g>
-  <g id="armB"><path d="M-8 -116 L-22 -84" stroke="#8a5a3c" stroke-width="11" stroke-linecap="round"/></g>
-  <rect x="-24" y="-74" width="48" height="24" rx="4" fill="#111"/>
-  <rect x="-22" y="-128" width="44" height="60" rx="10" fill="#e8282b" stroke="#000" stroke-width="3"/>
-  <text x="2" y="-88" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="26" fill="#fff" stroke="#000" stroke-width="2" paint-order="stroke">20</text>
-  <g id="legF"><path d="M0 -62 L0 -8" stroke="#a46c48" stroke-width="13" stroke-linecap="round"/><path d="M-6 -4 h22 a6 6 0 0 1 0 8 h-22z" fill="#fff" stroke="#000" stroke-width="3"/></g>
-  <circle cx="2" cy="-150" r="20" fill="#a46c48" stroke="#000" stroke-width="3"/>
-  <path d="M-18 -156 a20 20 0 0 1 38 -4 l-2 -6 a20 18 0 0 0 -34 0z" fill="#111"/>
-  <rect x="-18" y="-160" width="38" height="7" fill="#fff" stroke="#000" stroke-width="2"/>
-  <circle cx="12" cy="-148" r="2.6" fill="#000"/>
-  <path d="M8 -138 q6 4 12 -1" stroke="#000" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-  <g id="armF"><path d="M10 -116 L36 -86" stroke="#a46c48" stroke-width="11" stroke-linecap="round"/></g>
-</g>
-<g id="theball" transform="translate(272 534)"><g id="spin" transform="scale(.55)"><use href="#ball"/></g></g>
+<!-- player: original character, front view, long hair -->
+<g id="player" transform="translate(230 560)"><g transform="scale(1.25)">
+  <ellipse cx="0" cy="2" rx="30" ry="5" fill="#000" opacity=".35"/>
+  <path d="M-25 -156 Q-31 -118 -27 -100 L27 -100 Q31 -118 25 -156 Z" fill="#141414"/>
+  <g id="legL"><rect x="-16" y="-60" width="11" height="54" rx="5" fill="#e9b98f" stroke="#000" stroke-width="2.5"/><rect x="-20" y="-9" width="18" height="10" rx="4" fill="#fff" stroke="#000" stroke-width="2.5"/></g>
+  <g id="legR"><rect x="5" y="-60" width="11" height="54" rx="5" fill="#e9b98f" stroke="#000" stroke-width="2.5"/><rect x="2" y="-9" width="18" height="10" rx="4" fill="#fff" stroke="#000" stroke-width="2.5"/></g>
+  <rect x="-22" y="-76" width="44" height="26" rx="4" fill="#111"/>
+  <rect x="-22" y="-76" width="5" height="26" fill="#e8282b"/><rect x="17" y="-76" width="5" height="26" fill="#e8282b"/>
+  <g id="armL"><path d="M-20 -122 L-27 -84" stroke="#e9b98f" stroke-width="9" stroke-linecap="round"/></g>
+  <path d="M-22 -124 Q-22 -129 -16 -129 L-8 -129 Q0 -120 8 -129 L16 -129 Q22 -129 22 -124 L22 -74 L-22 -74 Z" fill="#e8282b" stroke="#000" stroke-width="3"/>
+  <text x="0" y="-86" text-anchor="middle" font-family="Bangers,Impact,sans-serif" font-size="25" fill="#fff" stroke="#000" stroke-width="2" paint-order="stroke">20</text>
+  <g id="armR"><path d="M20 -122 L32 -90" stroke="#e9b98f" stroke-width="9" stroke-linecap="round"/></g>
+  <rect x="-5" y="-138" width="10" height="10" fill="#e9b98f"/>
+  <circle cx="0" cy="-154" r="19" fill="#f1c9a2" stroke="#000" stroke-width="2.5"/>
+  <path d="M-20 -150 Q-22 -176 0 -177 Q22 -176 20 -150 Q16 -163 7 -164 Q2 -158 0 -165 Q-2 -158 -7 -164 Q-16 -163 -20 -150 Z" fill="#141414"/>
+  <path d="M-19 -156 Q-24 -138 -21 -124 L-17 -126 Q-19 -140 -16 -152 Z" fill="#141414"/>
+  <path d="M19 -156 Q24 -138 21 -124 L17 -126 Q19 -140 16 -152 Z" fill="#141414"/>
+  <path d="M-19 -168 Q0 -174 19 -168 L19 -163 Q0 -169 -19 -163 Z" fill="#e8282b"/>
+  <path d="M-11 -158 h6 M5 -158 h6" stroke="#141414" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="-7" cy="-151" rx="2.2" ry="2.9" fill="#141414"/><ellipse cx="7" cy="-151" rx="2.2" ry="2.9" fill="#141414"/>
+  <circle cx="-6.2" cy="-152.2" r=".8" fill="#fff"/><circle cx="7.8" cy="-152.2" r=".8" fill="#fff"/>
+  <circle cx="-11.5" cy="-145" r="3" fill="#ff8a8a" opacity=".55"/><circle cx="11.5" cy="-145" r="3" fill="#ff8a8a" opacity=".55"/>
+  <path d="M-5 -143 Q0 -138.5 5 -143" stroke="#000" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g></g>
+<g id="theball" transform="translate(282 534)"><g id="spin" transform="scale(.5)"><use href="#ball"/></g></g>
 </svg>
+  </div></div>
+  <div class="panel">
+    <div>
+      <div class="row"><span class="time bang" id="pTime">4:30 PM</span><h3 id="pTitle">Bryant Park Winter Village</h3></div>
+      <p class="what" id="pWhat">42nd St & 6th Ave. Meet at The Lodge by the ice rink, browse the holiday shops, group photo.</p>
     </div>
-    <div class="panel">
-      <div>
-        <span class="time bang" id="pTime">4:30 PM</span>
-        <h3 id="pTitle">Bryant Park Winter Village</h3>
-        <p class="where" id="pWhere">42nd St & 6th Ave</p>
-        <p class="what" id="pWhat">Meet at The Lodge by the ice rink.</p>
-      </div>
-      <div class="nav"><button class="bang" id="prev">← BACK</button><button class="bang" id="next">NEXT →</button></div>
-    </div>
-    <div class="tips"><span>Dress warm</span><span>Save room for BBQ</span><span>About $50–70 per person</span><span>Subway B/D/F/M → 42 St–Bryant Park</span><span>Times TBC</span></div>
-    <button class="again" id="again">Replay the envelope</button>
+    <div class="nav"><button class="bang" id="prev">← BACK</button><button class="bang" id="next">NEXT →</button></div>
   </div>
+</section>
+
+<section class="stage cakestage" id="s4" hidden>
+  <div><h2 class="bang" id="cTitle">MAKE A WISH, RICKY!</h2><p class="sub" id="cSub">Tap the cake to blow out the candles</p></div>
+  <div class="cakebox">
+    <svg id="cake" viewBox="0 0 400 380" role="button" tabindex="0" aria-label="Birthday cake, tap to blow out the candles">
+      <ellipse cx="200" cy="352" rx="170" ry="18" fill="#000" opacity=".4"/>
+      <rect x="24" y="320" width="352" height="22" rx="11" fill="#1f5ad6" stroke="#000" stroke-width="5"/>
+      <rect x="54" y="232" width="292" height="92" rx="10" fill="#fff" stroke="#000" stroke-width="5"/>
+      <rect x="54" y="282" width="292" height="12" fill="#ffd400" stroke="#000" stroke-width="3"/>
+      <path d="M54 252 q18 22 36 0 q18 22 36 0 q18 22 36 0 q18 22 37 0 q18 22 36 0 q18 22 37 0 q18 22 37 0 V242 a10 10 0 0 0 -10 -10 H64 a10 10 0 0 0 -10 10z" fill="#e8282b" stroke="#000" stroke-width="5"/>
+      <rect x="104" y="160" width="192" height="76" rx="8" fill="#fff" stroke="#000" stroke-width="5"/>
+      <path d="M104 176 q16 18 32 0 q16 18 32 0 q16 18 32 0 q16 18 32 0 q16 18 32 0 q16 18 32 0 V168 a8 8 0 0 0 -8 -8 H112 a8 8 0 0 0 -8 8z" fill="#f47a20" stroke="#000" stroke-width="5"/>
+      <g transform="translate(200 212) scale(.42)"><circle r="40" fill="#f47a20" stroke="#000" stroke-width="5"/><path d="M-40 0H40M0 -40V40M-28 -28Q-8 0 -28 28M28 -28Q8 0 28 28" stroke="#000" stroke-width="4" fill="none"/></g>
+      <g stroke="#000" stroke-width="2"><circle cx="90" cy="300" r="6" fill="#1f5ad6"/><circle cx="150" cy="306" r="6" fill="#e8282b"/><circle cx="250" cy="300" r="6" fill="#1f5ad6"/><circle cx="310" cy="306" r="6" fill="#e8282b"/></g>
+      <g font-family="Bangers,Impact,sans-serif" font-size="96" text-anchor="middle" stroke="#000" stroke-width="6" paint-order="stroke">
+        <text x="160" y="160" fill="#1f5ad6">2</text><text x="240" y="160" fill="#e8282b">0</text>
+      </g>
+      <rect x="157" y="76" width="6" height="12" fill="#000"/><rect x="237" y="76" width="6" height="12" fill="#000"/>
+      <path class="flame" d="M160 74 q-12 -16 0 -36 q12 20 0 36z" fill="#f47a20" stroke="#000" stroke-width="3"/>
+      <path class="flame" d="M240 74 q-12 -16 0 -36 q12 20 0 36z" fill="#f47a20" stroke="#000" stroke-width="3"/>
+      <path class="flame" d="M160 70 q-5 -8 0 -18 q5 10 0 18z" fill="#ffd400"/>
+      <path class="flame" d="M240 70 q-5 -8 0 -18 q5 10 0 18z" fill="#ffd400"/>
+      <path class="smoke" d="M160 72 q-10 -14 0 -26 q10 -12 0 -26" stroke="#ccc" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path class="smoke" d="M240 72 q10 -14 0 -26 q-10 -12 0 -26" stroke="#ccc" stroke-width="5" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div><button class="big bang" id="blow">BLOW!</button></div>
 </section>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const show=n=>{['s1','s2','s3'].forEach((s,i)=>$(s).hidden=i!==n);window.scrollTo(0,0)};
-const colors=['#e8282b','#ffd400','#f47a20','#1f5ad6','#fff'];
-function confetti(n){if(reduce)return;for(let i=0;i<n;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=colors[i%5];d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}}
+let stageN=0;
+const show=n=>{stageN=n;['s1','s2','s3','s4'].forEach((s,i)=>$(s).hidden=i!==n);$('again').hidden=n===0};
 
 const env=$('env');
-env.addEventListener('click',()=>{if(env.classList.contains('open'))return;env.classList.add('open');setTimeout(()=>{show(1);confetti(70)},reduce?100:1400)});
+env.addEventListener('click',()=>{if(env.classList.contains('open'))return;env.classList.add('open');setTimeout(()=>show(1),reduce?100:1400)});
 $('toMap').addEventListener('click',()=>{show(2);setStop(0,true)});
-$('again').addEventListener('click',()=>{env.classList.remove('open');show(0)});
 
 const stops=[
- {t:'4:30 PM',c:'#e8282b',title:'Bryant Park Winter Village',where:'42nd St & 6th Ave',what:'Meet at The Lodge by the ice rink. Browse the holiday shops, watch the skaters, take the group photo.'},
- {t:'5:15 PM',c:'#1f5ad6',title:'Walk down to K-Town',where:'6th Ave south · about 10 min',what:'Swing past the Macy’s holiday windows at Herald Square on the way.'},
- {t:'5:30 PM',c:'#f47a20',title:'ANTO Korean BBQ',where:'37 W 32nd St',what:'Michelin Bib Gourmand Korean BBQ. They grill it at the table. Eat, celebrate, done around 7:15.'}
+ {t:'4:30 PM',c:'#e8282b',title:'Bryant Park Winter Village',what:'42nd St & 6th Ave. Meet at The Lodge by the ice rink, browse the holiday shops, group photo.'},
+ {t:'5:15 PM',c:'#1f5ad6',title:'Walk down to K-Town',what:'About 10 min down 6th Ave, past the Macy’s holiday windows at Herald Square.'},
+ {t:'5:30 PM',c:'#f47a20',title:'ANTO Korean BBQ',what:'37 W 32nd St. Michelin Bib Gourmand. They grill it at the table. Done around 7:15.'}
 ];
 const ball=$('theball'),spin=$('spin'),player=$('player');
-const legF=$('legF'),legB2=$('legB2'),armF=$('armF'),armB=$('armB');
-const XS=[230,800,1200],FLOOR=534,HAND=474;
+const legL=$('legL'),legR=$('legR'),armR=$('armR'),armL=$('armL');
+const XS=[230,800,1200],FLOOR=534,HAND=448,S=1.25;
 let cur=0,busy=false,px=230,moving=0,phase=0,shooting=false,last=0;
 function pose(){
-  player.setAttribute('transform',`translate(${px} 556)`);
-  const sw=moving?Math.sin(phase*1.6)*28:0;
-  legF.setAttribute('transform',`rotate(${sw} 0 -62)`);legB2.setAttribute('transform',`rotate(${-sw} 0 -62)`);
-  armB.setAttribute('transform',`rotate(${-sw*.6} -8 -116)`);
+  player.setAttribute('transform',`translate(${px} 560)`);
+  const s=Math.sin(phase*1.6),lift=moving?6:0;
+  legL.setAttribute('transform',`translate(0 ${-Math.max(0,s)*lift})`);
+  legR.setAttribute('transform',`translate(0 ${-Math.max(0,-s)*lift})`);
+  armL.setAttribute('transform',`rotate(${moving?s*10:0} -20 -122)`);
   if(shooting)return;
   const b=Math.abs(Math.sin(phase));
-  armF.setAttribute('transform',`rotate(${(1-b)*-14} 10 -116)`);
-  ball.setAttribute('transform',`translate(${px+44} ${FLOOR-(1-b)*(FLOOR-HAND)})`);
-  spin.setAttribute('transform',`scale(.55) rotate(${phase*40})`);
+  armR.setAttribute('transform',`rotate(${-(1-b)*16} 20 -122)`);
+  ball.setAttribute('transform',`translate(${px+42*S} ${FLOOR-(1-b)*(FLOOR-HAND)})`);
+  spin.setAttribute('transform',`scale(.5) rotate(${phase*40})`);
 }
-function loop(ts){const dt=Math.min(ts-(last||ts),50);last=ts;phase+=dt*(moving?.011:.007);pose();requestAnimationFrame(loop)}
+function loop(ts){const dt=Math.min(ts-(last||ts),50);last=ts;if(stageN===2){phase+=dt*(moving?.011:.007);pose()}requestAnimationFrame(loop)}
 if(!reduce)requestAnimationFrame(loop);
 function run(to,done){
   const from=px;
   if(reduce){px=to;pose();done();return}
   const dur=Math.abs(to-from)*2.1;let t0=null;moving=1;
-  player.querySelectorAll('g').forEach(()=>{});
-  player.style.transformOrigin='0 0';
   const step=ts=>{t0??=ts;const k=Math.min((ts-t0)/dur,1);const e=k<.5?2*k*k:1-((-2*k+2)**2)/2;px=from+(to-from)*e;if(k<1)requestAnimationFrame(step);else{moving=0;done()}};
   requestAnimationFrame(step);
 }
 function shoot(done){
   shooting=true;
-  armF.setAttribute('transform','rotate(-120 10 -116)');
-  const x0=px+30,y0=420,x1=1330,y1=330;
+  armR.setAttribute('transform','rotate(-150 20 -122)');
+  const x0=px+20,y0=360,x1=1330,y1=330;
   if(reduce){ball.setAttribute('transform',`translate(${x1} 400)`);done();return}
   let t0=null;
   const step=ts=>{t0??=ts;const k=Math.min((ts-t0)/800,1);
-    let x,y;if(k<.8){const u=k/.8;x=x0+(x1-x0)*u;y=y0+(y1-y0)*u-160*4*u*(1-u)}else{const u=(k-.8)/.2;x=x1;y=y1+70*u}
-    ball.setAttribute('transform',`translate(${x} ${y})`);spin.setAttribute('transform',`scale(.55) rotate(${k*540})`);
+    let x,y;if(k<.8){const u=k/.8;x=x0+(x1-x0)*u;y=y0+(y1-y0)*u-150*4*u*(1-u)}else{const u=(k-.8)/.2;x=x1;y=y1+70*u}
+    ball.setAttribute('transform',`translate(${x} ${y})`);spin.setAttribute('transform',`scale(.5) rotate(${k*540})`);
     if(k<1)requestAnimationFrame(step);else done()};
   requestAnimationFrame(step);
 }
-function panel(i){const s=stops[i];$('pTime').textContent=s.t;$('pTime').style.background=s.c;$('pTitle').textContent=s.title;$('pWhere').textContent=s.where;$('pWhat').textContent=s.what;$('prev').disabled=i===0;$('next').textContent=i===2?'AGAIN ↺':'NEXT →'}
-function swish(){const sw=$('swish');sw.setAttribute('opacity','1');const net=$('net');if(!reduce){net.animate([{transform:'scaleY(1)'},{transform:'scaleY(1.25)'},{transform:'scaleY(1)'}],{duration:500});sw.animate([{opacity:0},{opacity:1}],{duration:200})}confetti(90)}
+function panel(i){const s=stops[i];$('pTime').textContent=s.t;$('pTime').style.background=s.c;$('pTitle').textContent=s.title;$('pWhat').textContent=s.what;$('prev').disabled=i===0;const n=$('next');n.textContent=i===2?'CAKE TIME →':'NEXT →';n.classList.toggle('cakebtn',i===2)}
+const FX=['swish','plus','burst'];
+function swish(){
+  FX.forEach(id=>$(id).setAttribute('opacity','1'));
+  if(reduce)return;
+  $('burst').animate([{transform:'scale(.2)',opacity:1},{transform:'scale(1.15)',opacity:1,offset:.6},{transform:'scale(1.3)',opacity:0}],{duration:1000,fill:'forwards'});
+  $('plus').animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-80px)',opacity:0}],{duration:1500,fill:'forwards'});
+  $('swish').animate([{transform:'scale(.3)'},{transform:'scale(1.1)'},{transform:'scale(1)'}],{duration:350});
+}
+function clearFx(){FX.forEach(id=>{const e=$(id);e.getAnimations().forEach(a=>a.cancel());e.setAttribute('opacity','0')})}
 function setStop(i,instant){
   if(busy)return;
-  $('swish').setAttribute('opacity','0');
-  shooting=false;armF.removeAttribute('transform');
+  clearFx();shooting=false;armR.removeAttribute('transform');
   if(instant){cur=i;px=XS[i];pose();panel(i);return}
   if(i===cur)return;
   busy=true;
   run(XS[i],()=>{cur=i;panel(i);if(i===2){shoot(()=>{swish();busy=false})}else busy=false});
 }
-$('next').addEventListener('click',()=>{if(cur===2){setStop(0,true)}else setStop(cur+1)});
+$('next').addEventListener('click',()=>{if(busy)return;if(cur===2)show(3);else setStop(cur+1)});
 $('prev').addEventListener('click',()=>setStop(Math.max(0,cur-1)));
 document.querySelectorAll('.stopbtn').forEach(g=>{const go=()=>setStop(+g.dataset.i);g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 panel(0);
+
+const cake=$('cake');let blown=false;
+function balloons(){if(reduce)return;const cols=['#e8282b','#ffd400','#1f5ad6','ball','#e8282b','#ffd400','ball','#1f5ad6','#e8282b','#ffd400','#1f5ad6','ball'];
+  cols.forEach((c,i)=>{const b=document.createElement('div');b.className='balloon'+(c==='ball'?' ball':'');if(c!=='ball')b.style.background=`radial-gradient(circle at 35% 30%,#ffffff88,${c} 55%)`;b.style.left=(2+i*8+Math.random()*3)+'vw';b.style.animationDuration=(4+Math.random()*2.5)+'s';b.style.animationDelay=(Math.random()*1.2)+'s';document.body.appendChild(b);setTimeout(()=>b.remove(),8500)})}
+function blow(){if(blown)return;blown=true;cake.classList.add('out');$('cTitle').textContent='HAPPY 20TH, RICKY!';$('cSub').textContent='Wish made. See you Sunday!';$('blow').textContent='↺ PLAY AGAIN';balloons()}
+function resetCake(){blown=false;cake.classList.remove('out');$('cTitle').textContent='MAKE A WISH, RICKY!';$('cSub').textContent='Tap the cake to blow out the candles';$('blow').textContent='BLOW!'}
+cake.addEventListener('click',blow);
+cake.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();blow()}});
+$('blow').addEventListener('click',()=>{if(blown){resetCake();env.classList.remove('open');show(0)}else blow()});
+$('again').addEventListener('click',()=>{env.classList.remove('open');resetCake();show(0)});
 }
 </script>
 </body>
